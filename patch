@@ -1,0 +1,37 @@
+old = '''try:
+    import pytesseract
+    TESSERACT_AVAILABLE = True
+except ImportError:
+    TESSERACT_AVAILABLE = False
+'''
+new = '''import os
+import shutil
+
+try:
+    import pytesseract
+    # Locate the Tesseract binary - it is often not on PATH on Windows.
+    _TESSERACT_CANDIDATES = [
+        shutil.which("tesseract"),
+        r"C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+        r"C:\\Program Files (x86)\\Tesseract-OCR\\tesseract.exe",
+        os.path.expandvars(r"%LOCALAPPDATA%\\Programs\\Tesseract-OCR\\tesseract.exe"),
+        r"C:\\Tesseract-OCR\\tesseract.exe",
+    ]
+    _tesseract_exe = next((p for p in _TESSERACT_CANDIDATES if p and os.path.isfile(p)), None)
+    if _tesseract_exe:
+        pytesseract.pytesseract.tesseract_cmd = _tesseract_exe
+        TESSERACT_AVAILABLE = True
+    else:
+        TESSERACT_AVAILABLE = False
+except ImportError:
+    TESSERACT_AVAILABLE = False
+'''
+
+path = r'backend/app/services/ocr/engine.py'
+src = open(path, encoding='utf-8').read()
+if old in src:
+    src = src.replace(old, new, 1)
+    open(path, 'w', encoding='utf-8', newline='').write(src)
+    print('PATCHED')
+else:
+    print('PATTERN NOT FOUND - no changes made')

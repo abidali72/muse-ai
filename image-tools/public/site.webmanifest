@@ -1,0 +1,19 @@
+{
+  "name": "PixelTools – Free Online Image Tools",
+  "short_name": "PixelTools",
+  "description": "155+ free online image tools: compress, resize, crop, convert, edit, upscale and extract text from images right in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#7c3aed",
+  "lang": "en",
+  "categories": ["utilities", "graphics", "photo"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

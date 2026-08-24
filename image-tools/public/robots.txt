@@ -1,0 +1,17 @@
+# robots.txt for PixelTools – Free Online Image Tools
+# https://pixeltools.app
+
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /favorites
+Disallow: /history
+
+# Explicitly welcome major search bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://pixeltools.app/sitemap.xml

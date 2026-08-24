@@ -1,0 +1,26 @@
+import qrcode
+
+img = qrcode.make("https://pixelforge.local/test-qr-12345")
+img.save("backend/qr_test.png")
+print("QR saved")
+
+import urllib.request, json, uuid
+
+boundary = uuid.uuid4().hex
+for route in ("/api/ocr/detect-qr", "/api/ocr/detect-barcode"):
+    body = (
+        f"--{boundary}\r
+"
+        'Content-Disposition: form-data; name="file"; filename="qr_test.png"\r
+'
+        "Content-Type: image/png\r
+\r
+"
+    ).encode() + open("backend/qr_test.png", "rb").read() + f"\r
+--{boundary}--\r
+".encode()
+    req = urllib.request.Request(
+        "http://localhost:8001" + route, data=body,
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}, method="POST",
+    )
+    print(route, "->", json.load(urllib.request.urlopen(req)))
